@@ -1,13 +1,20 @@
 ---
 name: huawei-tech-planning-ppt
-description: "Use when the user asks for Huawei-style Chinese technical planning PPTs, insight-to-plan narratives, high-density enterprise strategy slides, architecture planning pages, or technical roadmap decks such as Agentic AI/data infrastructure planning."
+description: "用于中文技术规划、路线图及图片式汇报。用 ImageGen 生成整页图片并导出 16:9 PPTX，页内文字和图形无法逐项编辑。可从调研开始，也可按已有页稿快速生成。需要可编辑 PPTX 时，使用 huawei-editable-ppt。"
 ---
 
 # Huawei Tech Planning PPT
 
 Use this skill for Chinese enterprise technical-planning decks where the job is not only to make slides look Huawei-like, but to turn dense insight material into a sharp technical plan.
 
-The core pattern is:
+## Choose the workflow
+
+- **完整技术规划**：从调研、观点和总体架构推导关键技术、执行策略和验收，按下方阶段推进。
+- **已有内容的图片式汇报或少量页面**：直接从用户给定的提纲、文案或素材确定页数、视觉风格和每页表达。按 [短稿制作](references/short-imagegen-deck.md) 生成、校对和打包。
+- **图片式版式**：汇报版使用克制的白、灰、红和结构化图表，参见 [汇报版](references/report-style.md)。生动版用角色和真实业务对象表现动作及信息流，参见 [生动版](references/lively-style.md)。完整技术规划的论证和章节规范继续使用 [技术规划风格](references/style-guide.md)。
+- **交付格式**：每页一张 ImageGen 整页图，PPTX 内无法逐项编辑文字或图形。保留来源、页稿、提示词和页面图片供按页重生成。可编辑制作或修改任务使用 [huawei-editable-ppt](../huawei-editable-ppt/SKILL.md)。
+
+The full planning pattern is:
 
 ```text
 强场景/行业/技术/友商/客户洞察 -> 洞察总结 -> 技术构想 -> 总体架构 -> 关键技术 -> 执行策略 -> 验证闭环 -> 可选开发任务书
@@ -37,6 +44,10 @@ Part 3 执行策略: 8-14 pages
 ```
 
 Every long-form deck must include a global directory slide immediately after the cover. The directory should state the three parts and how the deck moves from **why needed -> what to build -> how to execute and verify**. Each part also needs its own directory/agenda slide. For long decks, add a small top-right chapter tag on every page, such as `Part 1 洞察分析 / 友商分析`, `Part 2 技术构想 / 关键技术`, or `Part 3 执行策略 / 验证方案`.
+
+## Corner-label rule
+
+Do not add top-right status badges such as “目标方案”, “目标架构”, or similar labels. Express necessary implementation/planning distinctions in the relevant body text or speaker notes instead. Include this restriction in image-generation prompts and reject outputs that add these badges.
 
 ## Interaction Contract
 

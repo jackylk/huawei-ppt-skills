@@ -243,3 +243,7 @@ Before delivery:
 - No colored title, no black title panel, no decorative gradient/orbs, no fake logos.
 - Generated Chinese is legible. Regenerate slides with garbled Chinese, unreadable small labels, sparse content, or obvious layout collisions.
 - Contact sheet inspection is mandatory for decks with more than 3 slides.
+
+## Corner-label check
+
+Do not add top-right status badges such as “目标方案”, “目标架构”, or similar labels. Express necessary implementation/planning distinctions in the relevant body text or speaker notes instead. Include this restriction in image-generation prompts and reject outputs that add these badges.

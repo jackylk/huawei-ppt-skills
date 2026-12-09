@@ -1,154 +1,116 @@
-# Huawei PPT Skills
+# 华为风格 PPT 与视频技能
 
-面向中文企业汇报、技术规划与介绍视频的三个 Codex skills：通过 imagegen 制作 PPT 页面与视频视觉素材，交付 16:9 PPTX 或带中文旁白、字幕的 MP4。
+这套技能面向中文企业汇报、技术规划、架构评审和产品讲解。可以把调研和设计写成演示文稿，也可以把已有 PPT 继续做成带中文旁白与字幕的介绍视频。
 
-## 选择 Skill
+## 先选交付物
 
-| Skill | 适用任务 |
-| --- | --- |
-| [ppt-to-video](skills/ppt-to-video/SKILL.md) | 把 PPT 改编为中文故事视频，包含 imagegen 素材、对象动画、旁白、字幕与 MP4 验收；简单故事优先 30–60 秒。 |
-| [huawei-style-ppt](skills/huawei-style-ppt/SKILL.md) | 企业汇报、架构、机制、场景、比较表和路线图，支持**汇报版**与**生动版**。 |
-| [huawei-tech-planning-ppt](skills/huawei-tech-planning-ppt/SKILL.md) | 从深度调研、洞察与策略到技术规划 PPT，并可继续形成开发任务书和讲解包。 |
-
-## 汇报版与生动版
-
-两种风格共用白底、黑标题、灰色结构和克制的红色强调，均输出整页图片式 PPTX。
-
-| 风格 | 适合表达什么 | 视觉特点 |
+| 我想做什么 | 使用的技能 | 最终拿到什么 |
 | --- | --- | --- |
-| **汇报版（默认）** | 管理汇报、董事会规划、证据分析、能力矩阵 | 延续原有正式、克制的图表和结构化版式，以观点、证据与决策为中心。 |
-| **生动版** | 技术架构、协作流程、问题分析、业务场景 | 用人物、友好 Agent、文件、设备和系统说明角色、动作、信息流与价值，保留必要技术细节。 |
+| 做一份方便同事继续改的架构评审、产品方案或企业汇报，或只修改现有 PPT 的几页 | [`huawei-editable-ppt`](skills/huawei-editable-ppt/SKILL.md) | **可编辑 PPTX**，文字、表格、自绘模块和连线可在 PowerPoint 中逐项编辑 |
+| 从调研开始做技术规划，或按已有提纲快速制作一份图片式汇报 | [`huawei-tech-planning-ppt`](skills/huawei-tech-planning-ppt/SKILL.md) | **ImageGen 图片式 PPTX**，每页是一张整页图，页内文字和图形无法逐项编辑。保留页稿和提示词，便于按页重生成 |
+| 把单页、几页或整份 PPT 改编成中文产品介绍或技术讲解 | [`ppt-to-video`](skills/ppt-to-video/SKILL.md) | **MP4、字幕和可复用源码**，按旁白组织镜头和对象动画 |
 
-明确指定风格时直接采用；未指定且没有参考风格时默认汇报版。生动版不意味着每页都要加角色，也不意味着删减内容：完整方案表格仍可采用文字为主的版式。
+## 1. 可编辑 PPT · `huawei-editable-ppt`
 
-生动版示例，依次为方案总览、可信整理机制、详细方案表格：
+适合需要多轮评审、跨人协作和现场修改的演示稿。可以复用已有演示稿的主题、字体和尺寸，也可以下载 [7 页 PowerPoint 样板](skills/huawei-editable-ppt/assets/architecture-review.pptx)，直接修改其中的文字、控制台控件、架构节点、连线和表格。
 
-![生动版：总览、机制与详细表格](skills/huawei-style-ppt/assets/lively-examples.jpg)
+![可编辑样板预览，展示趋势曲线、控制台示意、总体架构和验收表](assets/editable-ppt-preview.jpg)
 
-详细规范：[汇报版](skills/huawei-style-ppt/references/style-guide.md) · [生动版](skills/huawei-style-ppt/references/lively-style.md)
+- **架构评审**。先给业务场景和总体架构，再用关键部件页说明服务职责、调用顺序、数据流向、权限和异常处理。详图沿用总图的模块名称和连线含义。
+- **产品体验**。用控制台示意讲用户怎么选菜单、填参数、验证结果。需要说明运行机制时，单独用架构图展开。真实截图和设计示意分别标注。
+- **局部改稿**。以用户认可的版本为基础，修改指定页面或插入新页。保留原有主题、备注、图片和跳转，复核受页序变化影响的引用。
+- **外部原图**。官方截图、论文图和提供的 SVG 可以作为独立素材插入并标明出处。自绘图和原生图文可以逐项编辑，嵌入图片及 SVG 的编辑粒度取决于素材本身。
 
-### 使用示例
-
-```text
-Use $huawei-style-ppt 汇报版，做一份年度能力建设汇报，突出观点、证据、能力矩阵和路线图。
-```
-
-```text
-Use $huawei-style-ppt 生动版，做一份企业上下文平台架构 PPT。
-用具体的人物、Agent、文件和系统说明协作，标清外部查询、用户反馈和数据流。
-```
+**从内容做新稿**
 
 ```text
-Use $huawei-style-ppt 生动版，把七项挑战、具体处理方案和核心技术放在一页表格中。
-保留已经确认的完整处理过程，不要缩成短语；这页不需要人物插画。
+用 $huawei-editable-ppt 做一份 8 页的门店巡检助手架构评审。
+沿「业务场景 → 用户旅程 → 总体架构 → 关键部件 → 验收」组织。
+每个关键部件页左侧画调用图和步骤，右侧写系统行为与异常处理。
+交付可编辑的 PowerPoint。
 ```
 
-修改已有 PPT 时，可以只重生成指定页面并重新打包，其余页面保持原样。
-
-## 技术规划工作流
-
-`huawei-tech-planning-ppt` 是保留原始研究、观点、页稿和提示词的持续工作区：
-
-**深度调研 → 洞察与策略 → 逐页规划 → imagegen 生成 → 反馈迭代 → 开发任务书或讲解包**
-
-![技术规划工作流](assets/tech-planning-live-workspace.png)
-
-按当前目标用自然语言发起即可：
+**修改一份已有稿**
 
 ```text
-Use $huawei-tech-planning-ppt 帮我做一个 XXX 主题的技术规划 PPT。
-先明确写作方向、调研重点、已有观点、信息密度和决策用途，再深入调研、提炼策略并生成。
-关键技术要讲清问题、原理、模块/接口/流程、评价方法和量化目标。
+用 $huawei-editable-ppt 修改这份 PPT。
+在「上下文归属」之后插一页，说明身份校验、项目授权和跨 Space 召回。
+沿用原来的页面样式，检查页码、备注和返回架构总图的链接。
 ```
+
+更多版式见 [评审页型指南](skills/huawei-editable-ppt/references/review-layouts.md)。
+
+## 2. 技术规划与图片式汇报 · `huawei-tech-planning-ppt`
+
+这里有两条工作路径。**完整技术规划**把原始资料和用户已有判断梳理成趋势洞察与技术主张，再用总体架构、关键技术、建设节奏和验收来支撑。**已有内容的图片式短稿**从确定的提纲、正文或参考材料出发，直接规划页面和生成图片。
+
+![技术规划工作区示例，展示研究资料、观点、页稿、提示词和交付物的关系](assets/tech-planning-live-workspace.png)
+
+| 版式 | 适合内容 | 画面组织 |
+| --- | --- | --- |
+| **汇报版**，默认 | 战略、规划、比较、路线图 | 白底、灰色结构和少量红色强调，用表格、图表与证据支撑主张 |
+| **生动版** | 技术机制、业务场景、协作流程 | 用人物、系统、文件和设备解释谁做什么、数据怎么走，同时保留技术细节 |
+
+![ImageGen 生动版示例，展示方案总览、处理机制与详细表格](skills/huawei-tech-planning-ppt/assets/lively-examples.jpg)
+
+**从调研到规划**
 
 ```text
-Use $huawei-tech-planning-ppt 围绕 XXX 做深度调研，保存来源、截图、材料索引和研究综合，暂不生成 PPT。
+用 $huawei-tech-planning-ppt 做一份企业知识库的技术规划。
+先研究客户场景、友商能力与证据，整理建设方向和争议点，再写页稿。
+每项关键技术写清原理、模块、建设节奏和验证方式，保留来源。
 ```
+
+**按现有提纲制作短稿**
 
 ```text
-Use $huawei-tech-planning-ppt 基于 outputs/xxx 补充客户、买点和技术趋势分析，
-更新观点和页稿；只重生成受到影响的页面。
+用 $huawei-tech-planning-ppt 按这份提纲做 4 页图片式汇报，采用生动版。
+用具体人物和业务对象画清协作过程。论文图用原图，标明出处。
+保留页稿与 ImageGen 提示词，方便我之后单独改第 3 页。
 ```
+
+完整项目通常会保存原始资料与索引、观点和页稿、逐页提示词、最终页面图片与 PPTX。可以只做调研，也可以根据已有规划进一步生成开发任务书或技术讲解材料。生成后的图片式 PPTX 每页只有一张整页图，局部改稿通过更新页稿或提示词后重生成受影响页面。
+
+查看 [完整技术规划流程](skills/huawei-tech-planning-ppt/SKILL.md)、[图片式短稿流程](skills/huawei-tech-planning-ppt/references/short-imagegen-deck.md)、[汇报版规范](skills/huawei-tech-planning-ppt/references/report-style.md) 与 [生动版规范](skills/huawei-tech-planning-ppt/references/lively-style.md)。
+
+## 3. PPT 转中文介绍视频 · `ppt-to-video`
+
+适合产品功能介绍、技术机制讲解和企业方案传播。先从听众和任务出发写分镜，再按照实际配音长度调整画面。角色、系统、文档与业务事件用独立视觉对象呈现，镜头之间保留持续存在的场景和角色。简单主题通常做成 30–60 秒，复杂主题按讲解所需展开。
+
+![巡检助手的 40 秒分镜示意，依次表现发现异常、核对规则和库存、确认后生成工单](assets/ppt-to-video-storyboard.jpg)
 
 ```text
-Use $huawei-tech-planning-ppt 基于 outputs/xxx 的规划成果，
-生成交给 Codex 继续开发的任务书，目标 repo 是 /path/to/repo。
+用 $ppt-to-video 把这两页架构 PPT 改编成一段约 40 秒的中文产品介绍。
+从门店员工发现库存异常讲起，说明助手如何核对制度、库存和权限，
+最后展示员工确认后生成工单。交付 MP4、中文字幕和可复用的制作文件。
 ```
 
-```text
-Use $huawei-tech-planning-ppt 基于 outputs/xxx 生成讲稿和技术讲解包。
-视频采用克制科技风，先讲清场景、挑战、架构、技术与价值，再按可用工具生成。
-```
+已有 PPT 项目时，视频、字幕和制作文件放在同一项目目录。讲解对象按旁白出场，技术细节和来源按原稿核对。成片检查动作连贯性、字幕可读性和音画同步。
 
-工作区通常保留：
+查看 [视频制作流程](skills/ppt-to-video/SKILL.md)、[分镜与素材](skills/ppt-to-video/references/story-and-assets.md) 和 [成片验收](skills/ppt-to-video/references/acceptance.md)。
 
-```text
-outputs/<deck-name>/
-  research/   # 原始资料、来源索引、截图与研究综合
-  planning/   # 观点、策略、slide plan、开发任务书
-  prompts/    # 每页 imagegen 输入
-  images/     # 最终页面图片
-  output/     # PPTX 与 contact sheet
-```
+## 安装与使用
 
-通用 skill 的两种视觉版本不改变技术规划 skill 自己的调研流程；如需规划页复用生动版，可在请求中明确指定，并参照上述视觉规范。
+可以直接让 Codex 从 [仓库](https://github.com/jackylk/huawei-ppt-skills) 安装这三个技能，也可以从本地 checkout 手工复制。下列命令在**仓库根目录**执行。
 
-## 安装到 Codex
-
-可直接对 Codex 说：
-
-> 请安装 https://github.com/jackylk/huawei-ppt-skills 中的 huawei-style-ppt、huawei-tech-planning-ppt 和 ppt-to-video 三个 skills，复制到本机 skills 目录，检查 PPT 所需的 python-pptx、Pillow，以及视频所需的图像生成、中文语音、Remotion、浏览器与 FFmpeg 等能力，并说明是否需要重启以重新发现技能。
-
-手工安装：
+**Codex**
 
 ```bash
-git clone https://github.com/jackylk/huawei-ppt-skills.git
 mkdir -p ~/.codex/skills
-cp -R huawei-ppt-skills/skills/huawei-style-ppt ~/.codex/skills/
-cp -R huawei-ppt-skills/skills/huawei-tech-planning-ppt ~/.codex/skills/
-cp -R huawei-ppt-skills/skills/ppt-to-video ~/.codex/skills/
-python3 -m pip install python-pptx Pillow
+cp -R skills/huawei-editable-ppt skills/huawei-tech-planning-ppt skills/ppt-to-video ~/.codex/skills/
 ```
 
-访问受限的仓库需要先获得权限。安装或更新后，重新启动会话或按客户端要求重新发现 skills。更新仓库不会自动同步已安装的技能副本。
-
-## 在 Claude Code 中使用
+**Claude Code**
 
 ```bash
 mkdir -p ~/.claude/skills
-cp -R huawei-ppt-skills/skills/huawei-style-ppt ~/.claude/skills/
-cp -R huawei-ppt-skills/skills/huawei-tech-planning-ppt ~/.claude/skills/
-cp -R huawei-ppt-skills/skills/ppt-to-video ~/.claude/skills/
+cp -R skills/huawei-editable-ppt skills/huawei-tech-planning-ppt skills/ppt-to-video ~/.claude/skills/
 ```
 
-完整生成图片页需要运行环境提供图像生成工具；没有工具时，可以编写页稿和提示词，但不能声称已经生成最终图片页。
+安装后在新的会话中按技能名调用，例如「用 `$huawei-editable-ppt` 修改这份 PPT」。如果本机以前安装过 `huawei-style-ppt`，请留意其汇报版、生动版和图片式短稿能力已经迁入 `huawei-tech-planning-ppt`。仓库与本机安装副本需要分别更新。
 
-## 输出与原图保真
-
-- PPTX 每页是一张整页图片，文字和图形不能逐项编辑；保留页稿、提示词及源素材以便修改。
-- 两个 PPT skills 都带有 `scripts/make_image_pptx.py`，把 PNG 按顺序打包成 16:9 PPTX；依赖 `python-pptx`。
-- 保留论文原图、官方图表或截图时，先保存原始素材，在 imagegen 页面中预留位置，再用 `scripts/embed_source_figures.py` 嵌入；依赖 Pillow。不要把重绘结果称为原图。
-- 生成后检查文字、箭头方向、系统边界和表格最后一行；超过三页时检查整套预览。
-
-## PPT 转介绍视频
-
-`ppt-to-video` 把 PPT 的内容改编成连贯故事，用人物、Agent、文件和平台等独立视觉对象解释动作与因果，交付可播放 MP4、字幕、片段预览和可复用源码。
-
-```text
-Use $ppt-to-video，把这两页 PPT 做成约 40 秒的中文介绍视频。
-先讲一个具体问题，再展示方案和最终效果，与开头形成对比。
-使用 imagegen 制作角色、办公背景与业务对象；人物保持在画面内，转场连贯。
-```
-
-```text
-Use $ppt-to-video，把这份 PPT 制作成约两分钟的中文客户介绍视频。
-面向技术负责人，用动画解释关键机制，保留来源与事实边界。
-```
-
-制作流程：理解材料与事实边界 → 精简主线与分镜 → 生成中文旁白并测量时长 → imagegen 素材与对象动画 → 编码输出与连续帧验收。简单故事优先 30–60 秒，复杂材料按需要延长；不会把整页 PPT 的平移缩放当成角色动画。
-
-已有 PPT 时直接复用其项目目录，MP4、字幕、源码包与 PPT 放在一起。持续存在的背景、人物和设备跨镜头保留，新增内容按旁白出场；共享、传递等动作留出阅读与抵达停留时间。局部修改复用已确认的内容和素材。
-
-视频需要可用的 imagegen、中文语音工具（例如 edge-tts）、浏览器与渲染运行时。采用 Remotion 时统一安装匹配版本的 Remotion、React 等依赖，由项目共享；FFmpeg 用于媒体检查和必要的编码处理。上面的 Python 安装命令仅覆盖 PPT 依赖，不会自动配置视频环境。缺少语音或渲染能力时，应明确说明，不能把模板或静音片当成有声成片。
-
-详细规范：[视频 skill](skills/ppt-to-video/SKILL.md) · [叙事与素材](skills/ppt-to-video/references/story-and-assets.md) · [动画与渲染](skills/ppt-to-video/references/motion-and-render.md) · [成片验收](skills/ppt-to-video/references/acceptance.md)
+| 交付 | 运行环境 |
+| --- | --- |
+| 可编辑 PPTX | 需要能创建和检查 PowerPoint 对象的演示文稿工具。采用 Python 路径时可安装 `python-pptx` |
+| ImageGen 图片式 PPTX | 需要可用的 ImageGen。仓库的图片打包和原图嵌入脚本依赖 `python-pptx`、`Pillow` |
+| 带旁白的 MP4 | 需要可用的素材生成、中文语音和视频渲染环境。采用 Remotion 时还需相应的 Node.js、浏览器与 FFmpeg 等依赖 |

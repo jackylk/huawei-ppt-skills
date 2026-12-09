@@ -1,6 +1,6 @@
 # 生动版 — Lively Enterprise Explanation
 
-Use this edition to make a technical system tangible: who does the work, what files or data move, how the process works, and why the outcome matters. Keep the rigor and information density of an enterprise report. This is a visual edition of `huawei-style-ppt`, with the same full-page imagegen/PPTX workflow.
+Use this edition to make a technical system tangible: who does the work, what files or data move, how the process works, and why the outcome matters. Keep the rigor and information density of an enterprise report. This is a visual edition of `huawei-tech-planning-ppt`, with the same full-page imagegen/PPTX workflow.
 
 ## Visual Language
 
@@ -83,3 +83,7 @@ Place the restrained conclusion below the table, never over it.
 ## Final Visual Check
 
 Inspect the actual generated image, not just the prompt: black titles, readable Chinese, correct actors/boundaries, arrow directions, visible evidence/feedback paths when required, and unclipped table cells. For more than three slides, inspect a contact sheet as well. Exact third-party figures still follow the shared source-figure embedding workflow; do not redraw an original figure and present it as the source.
+
+## Corner-label check
+
+Do not add top-right status badges such as “目标方案”, “目标架构”, or similar labels. Express necessary implementation/planning distinctions in the relevant body text or speaker notes instead. Include this restriction in image-generation prompts and reject outputs that add these badges.

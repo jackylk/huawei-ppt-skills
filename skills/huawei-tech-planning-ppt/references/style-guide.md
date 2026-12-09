@@ -319,3 +319,7 @@ At readable size, check:
 - technical-construction and execution-strategy pages visibly use left visual/right explanation when appropriate.
 - red is scarce and meaningful.
 - bottom viewpoint is a conclusion, not a label.
+
+## Corner-label check
+
+Do not add top-right status badges such as “目标方案”, “目标架构”, or similar labels. Express necessary implementation/planning distinctions in the relevant body text or speaker notes instead. Include this restriction in image-generation prompts and reject outputs that add these badges.

@@ -1,13 +1,11 @@
----
-name: huawei-style-ppt
-description: "Use when the user asks for Huawei-style PPT in 汇报版 or 生动版, white/red Chinese enterprise reports, vivid illustrated technical architecture or scenario slides, or imagegen slide images assembled into a PPTX."
----
-
-# Huawei-Style PPT
-
+# ImageGen 短稿制作
 Use this skill to create Chinese enterprise technical-report slides in a Huawei-like white/red style by generating full-slide PNGs with `imagegen` and assembling them into a 16:9 PPTX.
 
 This skill has one output mode: **full-page imagegen slides assembled into PPTX**. Do not switch to editable/native PPTX, hybrid rebuilds, or native PowerPoint shape/text generation inside this skill. If the user asks for editable PPT, explain that this skill is optimized for full-page imagegen output and suggest using a separate editable-PPT workflow.
+
+## Corner-label rule
+
+Do not add top-right status badges such as “目标方案”, “目标架构”, or similar labels. Express necessary implementation/planning distinctions in the relevant body text or speaker notes instead. Include this restriction in image-generation prompts and reject outputs that add these badges.
 
 ## Choose the Visual Edition
 
@@ -15,8 +13,8 @@ These are two visual editions of this skill, not separate output formats:
 
 | Edition | Choose when | Visual treatment |
 | --- | --- | --- |
-| **汇报版 (report, default)** | The user requests 汇报版, formal management/board reporting, or gives no visual preference | The original restrained white/red/gray style: structured diagrams, evidence boards, matrices and roadmaps. Read [references/style-guide.md](references/style-guide.md). |
-| **生动版 (lively)** | The user requests 生动版, asks for more vivid/形象/活泼 scene-based explanation, or supplies a reference in this style | People and friendly Agent illustrations, concrete files/devices/systems, and labeled process/feedback paths within the same enterprise grid. Read [references/lively-style.md](references/lively-style.md). |
+| **汇报版 (report, default)** | The user requests 汇报版, formal management/board reporting, or gives no visual preference | The original restrained white/red/gray style: structured diagrams, evidence boards, matrices and roadmaps. Read [report-style.md](report-style.md). |
+| **生动版 (lively)** | The user requests 生动版, asks for more vivid/形象/活泼 scene-based explanation, or supplies a reference in this style | People and friendly Agent illustrations, concrete files/devices/systems, and labeled process/feedback paths within the same enterprise grid. Read [lively-style.md](lively-style.md). |
 
 An explicit edition or supplied visual reference takes precedence over the default. Do not ask again when the choice is already clear. Record the edition in the slide plan and each imagegen prompt; preserve it during revisions. 生动版 retains technical depth and can contain a text-first table with no characters when the content calls for it. Do not automatically add mascots or reduce information density on every page.
 
@@ -43,7 +41,7 @@ Use pixel coordinates from the generated slide. The JSON paths are relative to t
 ```
 
 ```bash
-python ~/.codex/skills/huawei-style-ppt/scripts/embed_source_figures.py \
+python ~/.codex/skills/huawei-tech-planning-ppt/scripts/embed_source_figures.py \
   --base outputs/<deck-name>/imagegen/slide-01-generated.png \
   --placements outputs/<deck-name>/prompts/slide-01-figures.json \
   --output outputs/<deck-name>/images/slide-01.png
@@ -53,7 +51,7 @@ The helper requires Pillow. Keep the unaltered ImageGen output and source asset 
 
 ## Style Rules
 
-Use the selected edition's reference for visual rules, layouts and prompt examples. `references/style-guide.md` preserves the original **汇报版**; `references/lively-style.md` defines **生动版**. Both share these essentials:
+Use the selected edition's reference for visual rules, layouts and prompt examples. `report-style.md` preserves the original **汇报版**; `lively-style.md` defines **生动版**. Both share these essentials:
 
 - White background.
 - Black titles, never colored titles.
@@ -114,7 +112,7 @@ outputs/<deck-name>/images/slide-02.png
 Then run:
 
 ```bash
-python ~/.codex/skills/huawei-style-ppt/scripts/make_image_pptx.py \
+python ~/.codex/skills/huawei-tech-planning-ppt/scripts/make_image_pptx.py \
   --images outputs/<deck-name>/images \
   --output outputs/<deck-name>/<deck-name>.pptx
 ```

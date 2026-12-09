@@ -1,0 +1,4 @@
+interface:
+  display_name: "华为风格可编辑 PPT"
+  short_description: "制作和修改原生可编辑的架构评审与技术汇报 PPT"
+  default_prompt: "用 $huawei-editable-ppt 做一份架构评审 PPT，使用可编辑文字、架构图和连接线。"

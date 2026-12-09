@@ -1,6 +1,6 @@
 ---
 name: ppt-to-video
-description: 将单页或整份 PPT、企业方案或技术规划材料改编成中文介绍视频，制作旁白、分镜和可复用代码动画，渲染带声音与字幕的 MP4。适用于演示转视频、产品介绍片及其修改；可衔接 huawei-style-ppt 和 huawei-tech-planning-ppt。
+description: 将单页或整份 PPT、企业方案或技术规划材料改编成中文介绍视频，制作旁白、分镜和可复用代码动画，渲染带声音与字幕的 MP4。适用于演示转视频、产品介绍片及其修改；可衔接 huawei-editable-ppt 和 huawei-tech-planning-ppt。
 ---
 
 # PPT to Video
@@ -10,7 +10,7 @@ description: 将单页或整份 PPT、企业方案或技术规划材料改编成
 ## 与 PPT 写作衔接
 
 - 已有 PPT：先读文字、备注、引用和页面图。图片式 PPT 需逐页查看，必要时 OCR；不能只读文本提取结果。使用可用的 presentation/PDF 工具。
-- 同时做 PPT 与视频：按任务读取同仓库的 [huawei-style-ppt](../huawei-style-ppt/SKILL.md) 或 [huawei-tech-planning-ppt](../huawei-tech-planning-ppt/SKILL.md)，共用经过确认的观点、证据与素材。
+- 同时做 PPT 与视频：按任务读取同仓库的 [huawei-editable-ppt](../huawei-editable-ppt/SKILL.md) 或 [huawei-tech-planning-ppt](../huawei-tech-planning-ppt/SKILL.md)，共用经过确认的观点、证据与素材。
 - PPT 的白红版式不自动约束视频；视频沿用品牌，也可采用简洁科技、写实产品或人物叙事风格。
 - 整页 PNG 可作背景和参考；要独立运动的书页、图节点、人物肢体等必须拆成独立图层或代码对象。不能声称整张图片的平移缩放就是人物动作。
 
