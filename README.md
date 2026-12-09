@@ -107,7 +107,41 @@ mkdir -p ~/.claude/skills
 cp -R skills/huawei-editable-ppt skills/huawei-tech-planning-ppt skills/ppt-to-video ~/.claude/skills/
 ```
 
-安装后在新的会话中按技能名调用，例如「用 `$huawei-editable-ppt` 修改这份 PPT」。如果本机以前安装过 `huawei-style-ppt`，请留意其汇报版、生动版和图片式短稿能力已经迁入 `huawei-tech-planning-ppt`。仓库与本机安装副本需要分别更新。
+在 Codex 或 Claude Code 中，安装后可在新会话里按技能名调用，例如「用 `$huawei-editable-ppt` 修改这份 PPT」。如果本机以前安装过 `huawei-style-ppt`，请留意其汇报版、生动版和图片式短稿能力已经迁入 `huawei-tech-planning-ppt`。仓库与本机安装副本需要分别更新。
+
+### DeepSeek Harness（DSH）
+
+这三个技能是带 `SKILL.md` 的本地目录包。已安装 DSH 时，可以先用 `dsh --version` 确认命令可用。DSH 会在用户技能目录和项目技能目录里发现它们。 [DSH 技能目录与加载优先级](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.zh.md#本地发现优先级)
+
+**安装到用户目录**。在本仓库根目录执行，安装后可在不同项目中使用。设置了 `DSH_HOME` 时，使用该目录下的 `skills`。
+
+```bash
+dsh_skills_dir="${DSH_HOME:-$HOME/.dsh}/skills"
+mkdir -p "$dsh_skills_dir"
+cp -R skills/huawei-editable-ppt skills/huawei-tech-planning-ppt skills/ppt-to-video "$dsh_skills_dir/"
+```
+
+**仅在一个项目中使用**。在目标项目根目录执行以下命令，将示例路径替换为本仓库的实际位置。项目里的同名技能优先于用户目录的版本。
+
+```bash
+ppt_skills_repo="$HOME/code/huawei-ppt-skills"
+mkdir -p .dsh/skills
+cp -R "$ppt_skills_repo/skills/huawei-editable-ppt" \
+  "$ppt_skills_repo/skills/huawei-tech-planning-ppt" \
+  "$ppt_skills_repo/skills/ppt-to-video" .dsh/skills/
+```
+
+复制后，目录结构应为 `skills/<技能名>/SKILL.md`，并保留相邻的 `references/`、`scripts/` 和 `assets/`。如果会话运行在远程工作区，请把项目级技能装到实际运行该会话的工作区。启动或打开 DSH 会话，在输入框里用 `/<技能名>` 显式调用。在终端可用 `dsh --profile tui`，网页界面可用 `dsh web`。 [DSH 显式调用说明](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/tool-skill/README.md#what-the-model-gets)
+
+```text
+/huawei-editable-ppt 把这份方案做成 8 页可编辑的架构评审 PPT，保留原生架构节点和连线。
+/huawei-tech-planning-ppt 按这份提纲做 4 页 ImageGen 图片式汇报，保留页稿和逐页提示词。
+/ppt-to-video 把这两页 PPT 做成约 40 秒的中文介绍视频，交付 MP4 和字幕。
+```
+
+首次验证可发送 `/huawei-editable-ppt 先说明你加载了哪个技能，只列出制作步骤，暂不生成文件`。如果没有发现技能，检查 DSH 的实际工作目录、`DSH_HOME` 和 `SKILL.md` 的层级，再检查当前 profile 是否启用了本地技能加载。图片和视频能否生成，还取决于该 profile 提供的工具，见下方运行依赖。
+
+## 运行依赖
 
 | 交付 | 运行环境 |
 | --- | --- |
