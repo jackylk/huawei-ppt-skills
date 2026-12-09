@@ -38,7 +38,7 @@
 沿用原来的页面样式，检查页码、备注和返回架构总图的链接。
 ```
 
-更多版式见 [评审页型指南](skills/huawei-editable-ppt/references/review-layouts.md)。
+[视觉风格与评审页型指南](skills/huawei-editable-ppt/references/review-layouts.md) 提供字号层级、用色与图文比例参考，涵盖全宽证据页、左图右解读和上下分层对照。
 
 ## 2. 技术规划与图片式汇报 · `huawei-tech-planning-ppt`
 
