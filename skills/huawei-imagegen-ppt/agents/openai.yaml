@@ -1,0 +1,5 @@
+interface:
+  display_name: "华为风格 ImageGen 图片版 PPT"
+  short_description: "用 ImageGen 制作技术规划、企业汇报和业务场景的整页图片式 PPT"
+  brand_color: "#C7000B"
+  default_prompt: "用 $huawei-imagegen-ppt 生成华为风格技术规划 PPT。每页是一张 ImageGen 图片，保留页稿和提示词。"

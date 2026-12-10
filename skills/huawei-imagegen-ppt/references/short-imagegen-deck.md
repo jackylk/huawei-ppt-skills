@@ -41,7 +41,7 @@ Use pixel coordinates from the generated slide. The JSON paths are relative to t
 ```
 
 ```bash
-python ~/.codex/skills/huawei-tech-planning-ppt/scripts/embed_source_figures.py \
+python ~/.codex/skills/huawei-imagegen-ppt/scripts/embed_source_figures.py \
   --base outputs/<deck-name>/imagegen/slide-01-generated.png \
   --placements outputs/<deck-name>/prompts/slide-01-figures.json \
   --output outputs/<deck-name>/images/slide-01.png
@@ -112,7 +112,7 @@ outputs/<deck-name>/images/slide-02.png
 Then run:
 
 ```bash
-python ~/.codex/skills/huawei-tech-planning-ppt/scripts/make_image_pptx.py \
+python ~/.codex/skills/huawei-imagegen-ppt/scripts/make_image_pptx.py \
   --images outputs/<deck-name>/images \
   --output outputs/<deck-name>/<deck-name>.pptx
 ```

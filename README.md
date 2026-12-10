@@ -7,7 +7,7 @@
 | 我想做什么 | 使用的技能 | 最终拿到什么 |
 | --- | --- | --- |
 | 做一份方便同事继续改的架构评审、产品方案或企业汇报，或只修改现有 PPT 的几页 | [`huawei-editable-ppt`](skills/huawei-editable-ppt/SKILL.md) | **可编辑 PPTX**，文字、表格、自绘模块和连线可在 PowerPoint 中逐项编辑 |
-| 从调研开始做技术规划，或按已有提纲快速制作一份图片式汇报 | [`huawei-tech-planning-ppt`](skills/huawei-tech-planning-ppt/SKILL.md) | **ImageGen 图片式 PPTX**，每页是一张整页图，页内文字和图形无法逐项编辑。保留页稿和提示词，便于按页重生成 |
+| 从调研开始做技术规划，或按已有提纲快速制作一份图片式汇报 | [`huawei-imagegen-ppt`](skills/huawei-imagegen-ppt/SKILL.md) | **ImageGen 图片式 PPTX**，每页是一张整页图，页内文字和图形无法逐项编辑。保留页稿和提示词，便于按页重生成 |
 | 把单页、几页或整份 PPT 改编成中文产品介绍或技术讲解 | [`ppt-to-video`](skills/ppt-to-video/SKILL.md) | **MP4、字幕和可复用源码**，按旁白组织镜头和对象动画 |
 | 把已评审的 PPT 变成研发可以接手的任务或分阶段计划 | [`ppt-to-plan`](skills/ppt-to-plan/SKILL.md) | **开发任务书或实施计划书**，复用本地项目的原图、页稿和评审结论，明确任务、依赖与验收 |
 
@@ -41,7 +41,7 @@
 
 [视觉风格与评审页型指南](skills/huawei-editable-ppt/references/review-layouts.md) 提供字号层级、用色与图文比例参考，涵盖全宽证据页、左图右解读和上下分层对照。
 
-## 2. 技术规划与图片式汇报 · `huawei-tech-planning-ppt`
+## 2. ImageGen 图片版 PPT · `huawei-imagegen-ppt`
 
 这里有两条工作路径。**完整技术规划**把原始资料和用户已有判断梳理成趋势洞察与技术主张，再用总体架构、关键技术、建设节奏和验收来支撑。**已有内容的图片式短稿**从确定的提纲、正文或参考材料出发，直接规划页面和生成图片。
 
@@ -52,12 +52,12 @@
 | **汇报版**，默认 | 战略、规划、比较、路线图 | 白底、灰色结构和少量红色强调，用表格、图表与证据支撑主张 |
 | **生动版** | 技术机制、业务场景、协作流程 | 用人物、系统、文件和设备解释谁做什么、数据怎么走，同时保留技术细节 |
 
-![ImageGen 生动版示例，展示方案总览、处理机制与详细表格](skills/huawei-tech-planning-ppt/assets/lively-examples.jpg)
+![ImageGen 生动版示例，展示方案总览、处理机制与详细表格](skills/huawei-imagegen-ppt/assets/lively-examples.jpg)
 
 **从调研到规划**
 
 ```text
-用 $huawei-tech-planning-ppt 做一份企业知识库的技术规划。
+用 $huawei-imagegen-ppt 做一份企业知识库的技术规划。
 先研究客户场景、友商能力与证据，整理建设方向和争议点，再写页稿。
 每项关键技术写清原理、模块、建设节奏和验证方式，保留来源。
 ```
@@ -65,14 +65,14 @@
 **按现有提纲制作短稿**
 
 ```text
-用 $huawei-tech-planning-ppt 按这份提纲做 4 页图片式汇报，采用生动版。
+用 $huawei-imagegen-ppt 按这份提纲做 4 页图片式汇报，采用生动版。
 用具体人物和业务对象画清协作过程。论文图用原图，标明出处。
 保留页稿与 ImageGen 提示词，方便我之后单独改第 3 页。
 ```
 
 完整项目通常会保存原始资料与索引、观点和页稿、逐页提示词、最终页面图片与 PPTX。可以只做调研，也可以用 [`ppt-to-plan`](skills/ppt-to-plan/SKILL.md) 把已有规划交给研发，用 [`ppt-to-video`](skills/ppt-to-video/SKILL.md) 做技术讲解。生成后的图片式 PPTX 每页只有一张整页图，局部改稿通过更新页稿或提示词后重生成受影响页面。
 
-查看 [完整技术规划流程](skills/huawei-tech-planning-ppt/SKILL.md)、[图片式短稿流程](skills/huawei-tech-planning-ppt/references/short-imagegen-deck.md)、[汇报版规范](skills/huawei-tech-planning-ppt/references/report-style.md) 与 [生动版规范](skills/huawei-tech-planning-ppt/references/lively-style.md)。
+查看 [完整技术规划流程](skills/huawei-imagegen-ppt/SKILL.md)、[图片式短稿流程](skills/huawei-imagegen-ppt/references/short-imagegen-deck.md)、[汇报版规范](skills/huawei-imagegen-ppt/references/report-style.md) 与 [生动版规范](skills/huawei-imagegen-ppt/references/lively-style.md)。
 
 ## 3. PPT 转中文介绍视频 · `ppt-to-video`
 
@@ -113,17 +113,17 @@
 
 ```bash
 mkdir -p ~/.codex/skills
-cp -R skills/huawei-editable-ppt skills/huawei-tech-planning-ppt skills/ppt-to-video skills/ppt-to-plan ~/.codex/skills/
+cp -R skills/huawei-editable-ppt skills/huawei-imagegen-ppt skills/ppt-to-video skills/ppt-to-plan ~/.codex/skills/
 ```
 
 **Claude Code**
 
 ```bash
 mkdir -p ~/.claude/skills
-cp -R skills/huawei-editable-ppt skills/huawei-tech-planning-ppt skills/ppt-to-video skills/ppt-to-plan ~/.claude/skills/
+cp -R skills/huawei-editable-ppt skills/huawei-imagegen-ppt skills/ppt-to-video skills/ppt-to-plan ~/.claude/skills/
 ```
 
-在 Codex 或 Claude Code 中，安装后可在新会话里按技能名调用，例如「用 `$huawei-editable-ppt` 修改这份 PPT」。如果本机以前安装过 `huawei-style-ppt`，请留意其汇报版、生动版和图片式短稿能力已经迁入 `huawei-tech-planning-ppt`。仓库与本机安装副本需要分别更新。
+在 Codex 或 Claude Code 中，安装后可在新会话里按技能名调用，例如「用 `$huawei-editable-ppt` 修改这份 PPT」。如果本机以前安装过 `huawei-style-ppt`，请留意其汇报版、生动版和图片式短稿能力已经迁入 `huawei-imagegen-ppt`。之前安装的 `huawei-tech-planning-ppt` 已更名为 `huawei-imagegen-ppt`。按上面的命令安装新名称后，用新名称调用。仓库与本机安装副本需要分别更新。
 
 ### DeepSeek Harness（DSH）
 
@@ -134,7 +134,7 @@ cp -R skills/huawei-editable-ppt skills/huawei-tech-planning-ppt skills/ppt-to-v
 ```bash
 dsh_skills_dir="${DSH_HOME:-$HOME/.dsh}/skills"
 mkdir -p "$dsh_skills_dir"
-cp -R skills/huawei-editable-ppt skills/huawei-tech-planning-ppt skills/ppt-to-video skills/ppt-to-plan "$dsh_skills_dir/"
+cp -R skills/huawei-editable-ppt skills/huawei-imagegen-ppt skills/ppt-to-video skills/ppt-to-plan "$dsh_skills_dir/"
 ```
 
 **仅在一个项目中使用**。在目标项目根目录执行以下命令，将示例路径替换为本仓库的实际位置。项目里的同名技能优先于用户目录的版本。
@@ -143,7 +143,7 @@ cp -R skills/huawei-editable-ppt skills/huawei-tech-planning-ppt skills/ppt-to-v
 ppt_skills_repo="$HOME/code/huawei-ppt-skills"
 mkdir -p .dsh/skills
 cp -R "$ppt_skills_repo/skills/huawei-editable-ppt" \
-  "$ppt_skills_repo/skills/huawei-tech-planning-ppt" \
+  "$ppt_skills_repo/skills/huawei-imagegen-ppt" \
   "$ppt_skills_repo/skills/ppt-to-video" \
   "$ppt_skills_repo/skills/ppt-to-plan" .dsh/skills/
 ```
@@ -152,7 +152,7 @@ cp -R "$ppt_skills_repo/skills/huawei-editable-ppt" \
 
 ```text
 /huawei-editable-ppt 把这份方案做成 8 页可编辑的架构评审 PPT，保留原生架构节点和连线。
-/huawei-tech-planning-ppt 按这份提纲做 4 页 ImageGen 图片式汇报，保留页稿和逐页提示词。
+/huawei-imagegen-ppt 按这份提纲做 4 页 ImageGen 图片式汇报，保留页稿和逐页提示词。
 /ppt-to-video 把这两页 PPT 做成约 40 秒的中文介绍视频，交付 MP4 和字幕。
 /ppt-to-plan 根据评审 PPT 和项目里的页稿、研讨记录，整理首版开发任务、依赖和验收用例。
 ```

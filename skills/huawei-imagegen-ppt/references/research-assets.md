@@ -44,7 +44,7 @@ Use this when the slide must show an original figure, chart, or official screens
 4. Embed the source file with the skill's Pillow helper (install `Pillow` if needed):
 
    ```bash
-   python ~/.codex/skills/huawei-tech-planning-ppt/scripts/embed_source_figures.py \
+   python ~/.codex/skills/huawei-imagegen-ppt/scripts/embed_source_figures.py \
      --base outputs/<deck-name>/imagegen/slide-01-generated.png \
      --placements outputs/<deck-name>/prompts/slide-01-figures.json \
      --output outputs/<deck-name>/imagegen/images/slide-01.png

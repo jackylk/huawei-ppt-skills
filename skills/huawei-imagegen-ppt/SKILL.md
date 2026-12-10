@@ -1,9 +1,9 @@
 ---
-name: huawei-tech-planning-ppt
-description: "用于中文技术规划、路线图及图片式汇报。用 ImageGen 生成整页图片并导出 16:9 PPTX，页内文字和图形无法逐项编辑。可从调研开始，也可按已有页稿快速生成。需要可编辑 PPTX 时，使用 huawei-editable-ppt。"
+name: huawei-imagegen-ppt
+description: "用 ImageGen 制作中文图片版 PPT，适用于技术规划、路线图、企业汇报与业务场景。导出每页为一张整图的 16:9 PPTX。可从调研开始，也可根据已有页稿生成。需要可编辑 PPTX 时，使用 huawei-editable-ppt。"
 ---
 
-# Huawei Tech Planning PPT
+# Huawei ImageGen PPT
 
 Use this skill for Chinese enterprise technical-planning decks where the job is not only to make slides look Huawei-like, but to turn dense insight material into a sharp technical plan.
 
@@ -1344,7 +1344,7 @@ The slide images used for packaging and delivery must live in this deck workspac
 Then run:
 
 ```bash
-python ~/.codex/skills/huawei-tech-planning-ppt/scripts/make_image_pptx.py \
+python ~/.codex/skills/huawei-imagegen-ppt/scripts/make_image_pptx.py \
   --images outputs/<deck-name>/imagegen/images \
   --output outputs/<deck-name>/imagegen/<deck-name>-imagegen.pptx
 ```

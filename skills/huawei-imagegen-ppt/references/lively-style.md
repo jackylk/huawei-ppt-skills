@@ -1,6 +1,6 @@
 # 生动版 — Lively Enterprise Explanation
 
-Use this edition to make a technical system tangible: who does the work, what files or data move, how the process works, and why the outcome matters. Keep the rigor and information density of an enterprise report. This is a visual edition of `huawei-tech-planning-ppt`, with the same full-page imagegen/PPTX workflow.
+Use this edition to make a technical system tangible: who does the work, what files or data move, how the process works, and why the outcome matters. Keep the rigor and information density of an enterprise report. This is a visual edition of `huawei-imagegen-ppt`, with the same full-page imagegen/PPTX workflow.
 
 ## Visual Language
 
