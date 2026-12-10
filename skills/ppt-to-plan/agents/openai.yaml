@@ -1,0 +1,4 @@
+interface:
+  display_name: "PPT 转开发任务书和实施计划"
+  short_description: "复用 PPT 项目的素材、页稿和研讨结论，编写可实施和可验收的开发任务书或计划书"
+  default_prompt: "用 $ppt-to-plan 把这份评审 PPT 和同目录里的页稿、架构图与会议记录整理成开发任务书，拆出首版的任务、依赖和验收用例。"

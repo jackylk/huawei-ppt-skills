@@ -1,6 +1,6 @@
-# 华为风格 PPT 与视频技能
+# 华为风格 PPT、视频与开发计划技能
 
-这套技能面向中文企业汇报、技术规划、架构评审和产品讲解。可以把调研和设计写成演示文稿，也可以把已有 PPT 继续做成带中文旁白与字幕的介绍视频。
+这套技能面向中文企业汇报、技术规划、架构评审和产品讲解。可以把调研和设计写成演示文稿，也可以沿用已有 PPT 和项目素材，继续做带中文旁白与字幕的介绍视频、开发任务书或实施计划书。
 
 ## 先选交付物
 
@@ -9,6 +9,7 @@
 | 做一份方便同事继续改的架构评审、产品方案或企业汇报，或只修改现有 PPT 的几页 | [`huawei-editable-ppt`](skills/huawei-editable-ppt/SKILL.md) | **可编辑 PPTX**，文字、表格、自绘模块和连线可在 PowerPoint 中逐项编辑 |
 | 从调研开始做技术规划，或按已有提纲快速制作一份图片式汇报 | [`huawei-tech-planning-ppt`](skills/huawei-tech-planning-ppt/SKILL.md) | **ImageGen 图片式 PPTX**，每页是一张整页图，页内文字和图形无法逐项编辑。保留页稿和提示词，便于按页重生成 |
 | 把单页、几页或整份 PPT 改编成中文产品介绍或技术讲解 | [`ppt-to-video`](skills/ppt-to-video/SKILL.md) | **MP4、字幕和可复用源码**，按旁白组织镜头和对象动画 |
+| 把已评审的 PPT 变成研发可以接手的任务或分阶段计划 | [`ppt-to-plan`](skills/ppt-to-plan/SKILL.md) | **开发任务书或实施计划书**，复用本地项目的原图、页稿和评审结论，明确任务、依赖与验收 |
 
 ## 1. 可编辑 PPT · `huawei-editable-ppt`
 
@@ -69,7 +70,7 @@
 保留页稿与 ImageGen 提示词，方便我之后单独改第 3 页。
 ```
 
-完整项目通常会保存原始资料与索引、观点和页稿、逐页提示词、最终页面图片与 PPTX。可以只做调研，也可以根据已有规划进一步生成开发任务书或技术讲解材料。生成后的图片式 PPTX 每页只有一张整页图，局部改稿通过更新页稿或提示词后重生成受影响页面。
+完整项目通常会保存原始资料与索引、观点和页稿、逐页提示词、最终页面图片与 PPTX。可以只做调研，也可以用 [`ppt-to-plan`](skills/ppt-to-plan/SKILL.md) 把已有规划交给研发，用 [`ppt-to-video`](skills/ppt-to-video/SKILL.md) 做技术讲解。生成后的图片式 PPTX 每页只有一张整页图，局部改稿通过更新页稿或提示词后重生成受影响页面。
 
 查看 [完整技术规划流程](skills/huawei-tech-planning-ppt/SKILL.md)、[图片式短稿流程](skills/huawei-tech-planning-ppt/references/short-imagegen-deck.md)、[汇报版规范](skills/huawei-tech-planning-ppt/references/report-style.md) 与 [生动版规范](skills/huawei-tech-planning-ppt/references/lively-style.md)。
 
@@ -89,36 +90,51 @@
 
 查看 [视频制作流程](skills/ppt-to-video/SKILL.md)、[分镜与素材](skills/ppt-to-video/references/story-and-assets.md) 和 [成片验收](skills/ppt-to-video/references/acceptance.md)。
 
+## 4. PPT 转开发任务书或实施计划书 · `ppt-to-plan`
+
+评审会定下一个特性后，研发需要知道首版改什么、先做哪一部分、怎么验收。这个 Skill 先从 PPT 项目目录找回原图、来源索引、页稿、架构图和研讨记录，再把已经确认的设计写成任务。提供目标代码仓库时，还会核对现有模块、接口与测试，将确认过的改动位置写入文档。
+
+- **开发任务书**。按特性拆出模块、接口、依赖和开发步骤，为每项任务写清预期行为与可验证的验收用例。
+- **实施计划书**。按里程碑安排交付能力、前置依赖、责任方和完成条件。评审未定的决策或日期标为待确认。
+
+```text
+用 $ppt-to-plan 把这份评审 PPT 和本地项目里的页稿、架构图与研讨记录整理成开发任务书。
+围绕联合召回，列清首版范围、依赖、Access 授权、沙箱召回和验收用例。
+按任务标注对应页或评审结论，把任务书存回 PPT 项目目录。
+```
+
+默认把开发任务书或实施计划书分别存为 `planning/codex-dev-taskbook.md` 或 `planning/implementation-plan.md`。查看 [PPT 转计划的完整流程](skills/ppt-to-plan/SKILL.md)。
+
 ## 安装与使用
 
-可以直接让 Codex 从 [仓库](https://github.com/jackylk/huawei-ppt-skills) 安装这三个技能，也可以从本地 checkout 手工复制。下列命令在**仓库根目录**执行。
+可以直接让 Codex 从 [仓库](https://github.com/jackylk/huawei-ppt-skills) 安装这四个技能，也可以从本地 checkout 手工复制。下列命令在**仓库根目录**执行。
 
 **Codex**
 
 ```bash
 mkdir -p ~/.codex/skills
-cp -R skills/huawei-editable-ppt skills/huawei-tech-planning-ppt skills/ppt-to-video ~/.codex/skills/
+cp -R skills/huawei-editable-ppt skills/huawei-tech-planning-ppt skills/ppt-to-video skills/ppt-to-plan ~/.codex/skills/
 ```
 
 **Claude Code**
 
 ```bash
 mkdir -p ~/.claude/skills
-cp -R skills/huawei-editable-ppt skills/huawei-tech-planning-ppt skills/ppt-to-video ~/.claude/skills/
+cp -R skills/huawei-editable-ppt skills/huawei-tech-planning-ppt skills/ppt-to-video skills/ppt-to-plan ~/.claude/skills/
 ```
 
 在 Codex 或 Claude Code 中，安装后可在新会话里按技能名调用，例如「用 `$huawei-editable-ppt` 修改这份 PPT」。如果本机以前安装过 `huawei-style-ppt`，请留意其汇报版、生动版和图片式短稿能力已经迁入 `huawei-tech-planning-ppt`。仓库与本机安装副本需要分别更新。
 
 ### DeepSeek Harness（DSH）
 
-这三个技能是带 `SKILL.md` 的本地目录包。已安装 DSH 时，可以先用 `dsh --version` 确认命令可用。DSH 会在用户技能目录和项目技能目录里发现它们。 [DSH 技能目录与加载优先级](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.zh.md#本地发现优先级)
+这四个技能是带 `SKILL.md` 的本地目录包。已安装 DSH 时，可以先用 `dsh --version` 确认命令可用。DSH 会在用户技能目录和项目技能目录里发现它们。 [DSH 技能目录与加载优先级](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.zh.md#本地发现优先级)
 
 **安装到用户目录**。在本仓库根目录执行，安装后可在不同项目中使用。设置了 `DSH_HOME` 时，使用该目录下的 `skills`。
 
 ```bash
 dsh_skills_dir="${DSH_HOME:-$HOME/.dsh}/skills"
 mkdir -p "$dsh_skills_dir"
-cp -R skills/huawei-editable-ppt skills/huawei-tech-planning-ppt skills/ppt-to-video "$dsh_skills_dir/"
+cp -R skills/huawei-editable-ppt skills/huawei-tech-planning-ppt skills/ppt-to-video skills/ppt-to-plan "$dsh_skills_dir/"
 ```
 
 **仅在一个项目中使用**。在目标项目根目录执行以下命令，将示例路径替换为本仓库的实际位置。项目里的同名技能优先于用户目录的版本。
@@ -128,7 +144,8 @@ ppt_skills_repo="$HOME/code/huawei-ppt-skills"
 mkdir -p .dsh/skills
 cp -R "$ppt_skills_repo/skills/huawei-editable-ppt" \
   "$ppt_skills_repo/skills/huawei-tech-planning-ppt" \
-  "$ppt_skills_repo/skills/ppt-to-video" .dsh/skills/
+  "$ppt_skills_repo/skills/ppt-to-video" \
+  "$ppt_skills_repo/skills/ppt-to-plan" .dsh/skills/
 ```
 
 复制后，目录结构应为 `skills/<技能名>/SKILL.md`，并保留相邻的 `references/`、`scripts/` 和 `assets/`。如果会话运行在远程工作区，请把项目级技能装到实际运行该会话的工作区。启动或打开 DSH 会话，在输入框里用 `/<技能名>` 显式调用。在终端可用 `dsh --profile tui`，网页界面可用 `dsh web`。 [DSH 显式调用说明](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/tool-skill/README.md#what-the-model-gets)
@@ -137,6 +154,7 @@ cp -R "$ppt_skills_repo/skills/huawei-editable-ppt" \
 /huawei-editable-ppt 把这份方案做成 8 页可编辑的架构评审 PPT，保留原生架构节点和连线。
 /huawei-tech-planning-ppt 按这份提纲做 4 页 ImageGen 图片式汇报，保留页稿和逐页提示词。
 /ppt-to-video 把这两页 PPT 做成约 40 秒的中文介绍视频，交付 MP4 和字幕。
+/ppt-to-plan 根据评审 PPT 和项目里的页稿、研讨记录，整理首版开发任务、依赖和验收用例。
 ```
 
 首次验证可发送 `/huawei-editable-ppt 先说明你加载了哪个技能，只列出制作步骤，暂不生成文件`。如果没有发现技能，检查 DSH 的实际工作目录、`DSH_HOME` 和 `SKILL.md` 的层级，再检查当前 profile 是否启用了本地技能加载。图片和视频能否生成，还取决于该 profile 提供的工具，见下方运行依赖。
