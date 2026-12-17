@@ -7,6 +7,10 @@ description: "用 ImageGen 制作中文图片版 PPT，适用于技术规划、�
 
 Use this skill for Chinese enterprise technical-planning decks where the job is not only to make slides look Huawei-like, but to turn dense insight material into a sharp technical plan.
 
+## 现实挑战页
+
+单独撰写或规划“现实挑战”页时，默认左侧 60% 用图表说明现象、成因和后果，右侧 40% 对应三组红色挑战标题，每组两条加粗关键词引导的“如何”问题。区分实测和示意数据，不将目标架构当成问题依据。若同时安装了独立挑战页技能，参照 [huawei-challenge-ppt](../huawei-challenge-ppt/SKILL.md)中的证据选择与示例。图片版仍按整页图交付，不仿造原始截图。
+
 ## Choose the workflow
 
 - **完整技术规划**：从调研、观点和总体架构推导关键技术、执行策略和验收，按下方阶段推进。

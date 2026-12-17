@@ -1,0 +1,4 @@
+interface:
+  display_name: "华为风格技术挑战页"
+  short_description: "从证据推导技术难题，制作左侧证据、右侧挑战的可编辑 PPT"
+  default_prompt: "用 $huawei-challenge-ppt 将现有材料整理为一页可编辑的现实挑战 PPT。左侧用证据说明问题成因，右侧逐组写技术难点和验证约束。"
